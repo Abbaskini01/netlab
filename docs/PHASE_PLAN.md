@@ -1,6 +1,6 @@
 # PHASE PLAN — NetLab
 
-Current phase: **Phase 0** (update this line when a phase is accepted by the human).
+Current phase: **Phase 1** (update this line when a phase is accepted by the human).
 
 How to use: each phase ends with a working, deployable app. The agent breaks a phase into 3–6 small tasks using the Superpowers workflow (brainstorm → plan → test-first build → review). The human approves the plan before building starts and accepts the phase at the end. Time estimates are rough, for part-time AI-assisted work.
 
