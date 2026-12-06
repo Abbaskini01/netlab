@@ -52,3 +52,15 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: Playwright + axe smoke test (Task 4).
 - Open questions for the human: none
 - Next: Phase 0, Task 4 — add Playwright + axe smoke test and bundle size budget check.
+
+### 2026-12-06 — Phase 0 — Task: Add Playwright + axe smoke test and bundle budget check
+- Done: Installed `@playwright/test` and `@axe-core/playwright` (Chromium only), configured `playwright.config.ts` against `vite preview` on port 4173, added `tests/e2e/smoke.spec.ts` checking `360px` and `1440px` viewports for render, no horizontal scroll, and zero serious/critical axe violations, and added `scripts/check-bundle-budget.mjs` (`npm run budget`) enforcing the `150 kB` gzipped initial JS entry limit. Note: `src/engine/parity.ts` from Task 3 is a placeholder to prove the test setup; SIM-05 in Phase 3 will replace or absorb it.
+- Files: `playwright.config.ts`, `tests/e2e/smoke.spec.ts`, `scripts/check-bundle-budget.mjs`, `package.json`, `package-lock.json`
+- Tests:
+  - Bundle budget: proved failure when temporarily set to `10 kB` (`79.13 kB > 10 kB`), restored to `150 kB`, and `npm run budget` passed (`79.13 kB <= 150 kB`).
+  - `npm run test:e2e`: both Chromium tests (`mobile-360` and `desktop-1440`) passed (`ok 1`, `ok 2`); on Windows inside the sandbox, Playwright's `webServer` teardown did not close the pipe cleanly after the tests passed.
+  - `npm run verify` and `npm run format:check`: running after final `playwright.config.ts` edit.
+- Decisions: Chromium-only in Phase 0; `test:e2e` and `budget` kept separate from `npm run verify`.
+- Skipped or deferred: WebKit/Firefox Playwright projects (Phase 8); CI workflow and Vercel deploy (Task 5).
+- Open questions for the human: `AGENTS.md` command table does not yet list `npm run budget` (want me to add it in Task 5?).
+- Next: Phase 0, Task 5 — add GitHub Actions CI workflow, update `docs/ARCHITECTURE.md` Decision log & `AGENTS.md`, and deploy.
