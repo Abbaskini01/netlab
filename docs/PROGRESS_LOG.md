@@ -43,3 +43,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: `npm run verify` (Task 3).
 - Open questions for the human: none
 - Next: Phase 0, Task 3 — add `npm run verify`, Vitest unit test, and Testing Library component test.
+
+### 2026-12-06 — Phase 0 — Task: Add verify script and initial tests
+- Done: Configured Vitest with separate `node` (`engine-and-protocols`) and `jsdom` (`ui-and-app`) projects, added `npm run test` and `npm run verify` (`lint && typecheck && test && build`), added pure `computeEvenParityBit` unit tests (known-answer + invalid-bit edge case + Node-environment check) in `src/engine/parity.test.ts`, and added `App` component test querying by `role` in `src/app/App.test.tsx`.
+- Files: `vitest.config.ts`, `src/tests/setup.ts`, `src/engine/parity.ts`, `src/engine/parity.test.ts`, `src/app/App.test.tsx`, `package.json`, `package-lock.json`
+- Tests: `src/engine/parity.test.ts` (5 tests in Node) and `src/app/App.test.tsx` (1 test in jsdom); `npm run verify` passed (6/6 tests, lint, typecheck, build) and `npm run format:check` passed.
+- Decisions: Used Vitest `projects` to isolate `src/engine` and `src/protocols` to `node` while running UI/app tests in `jsdom`.
+- Skipped or deferred: Playwright + axe smoke test (Task 4).
+- Open questions for the human: none
+- Next: Phase 0, Task 4 — add Playwright + axe smoke test and bundle size budget check.
