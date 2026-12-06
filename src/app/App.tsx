@@ -10,8 +10,7 @@ function PlaceholderHome() {
         Don&apos;t memorize the network. Run it.
       </h1>
       <p className="mt-4 text-base text-slate-600">
-        Interactive Computer Networks laboratory for the VTU syllabus. Project
-        foundation is active.
+        Interactive Computer Networks laboratory for the VTU syllabus. Project foundation is active.
       </p>
     </main>
   );

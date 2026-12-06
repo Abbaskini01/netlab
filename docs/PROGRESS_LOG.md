@@ -34,3 +34,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: `npm run verify` (Task 3), ESLint/Prettier (Task 2), `ARCHITECTURE.md` Decision log version table (Task 5, once all Phase 0 packages are installed).
 - Open questions for the human: none
 - Next: Phase 0, Task 2 — configure ESLint, Prettier, and architecture boundary lint rules.
+
+### 2026-12-06 — Phase 0 — Task: Configure ESLint, Prettier, and boundary lint rules
+- Done: Configured Prettier (`.prettierrc`, `.prettierignore`) and ESLint flat config (`eslint.config.js`) with `typescript-eslint` strict rules, `react-hooks`, `eslint-plugin-boundaries`, and explicit restrictions in `src/engine` and `src/protocols` blocking `react`/`react-dom`/`react-router`/`zustand`, UI/state/content/app imports, `window`/`document`/`localStorage`, and `Date.now()`/`Math.random()`. Proved all 7 rules fail on a temporary violating file, then deleted it.
+- Files: `eslint.config.js`, `.prettierrc`, `.prettierignore`, `.gitignore`, `package.json`, `package-lock.json`, `src/app/App.tsx`, `src/index.css`
+- Tests: Temporary violation test in `src/engine/` failed lint with 7/7 expected errors, then deleted. `npm run lint`, `npm run format:check`, `npm run typecheck`, and `npm run build` all pass.
+- Decisions: Pinned `typescript@^5.9.0` for compatibility with `typescript-eslint@8.74.0`; excluded `docs/` and `AGENTS.md` from Prettier formatting to respect `AGENT_RULES` rule 20.
+- Skipped or deferred: `npm run verify` (Task 3).
+- Open questions for the human: none
+- Next: Phase 0, Task 3 — add `npm run verify`, Vitest unit test, and Testing Library component test.
