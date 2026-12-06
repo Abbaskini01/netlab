@@ -152,3 +152,9 @@ Add newest entries at the bottom. Format: date — decision — reason — who a
 | 2026-12-06 | Custom SVG renderer over React Flow or Canvas | Single renderer, deterministic animation, accessibility | Project author |
 | 2026-12-06 | Event-sourced deterministic engine with fork-on-intervention | Rewind, share links, testability | Project author |
 | 2026-12-06 | Semantic scene graph + layout adapters for responsive design | One scene meaning across devices | Project author |
+| 2026-12-06 | Phase 0 dependency versions locked: `react@19.3.1`, `react-dom@19.3.1`, `react-router@8.5.3`, `zustand@5.1.0`, `vite@8.4.1`, `@vitejs/plugin-react@6.3.1`, `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `@types/react@19.3.3`, `@types/react-dom@19.3.0`, `eslint@10.16.0`, `typescript-eslint@8.74.0`, `eslint-plugin-react-hooks@7.1.1`, `eslint-plugin-boundaries@7.4.5`, `prettier@3.10.2`, `vitest@5.1.2`, `jsdom@31.0.1`, `@testing-library/react@16.3.3`, `@testing-library/jest-dom@8.0.0`, `@playwright/test@1.65.2`, `@axe-core/playwright@4.14.1` | Baseline Phase 0 stack approved and recorded at exact installed versions | Project author |
+| 2026-12-06 | Pin `typescript@^5.9.0` (`5.9.3` installed) | `typescript-eslint@8.74.0` requires `typescript >=4.8.4 <6.1.0` while `7.0.2` is latest | Project author |
+| 2026-12-06 | Include `@eslint/js@10.0.1`, `eslint-config-prettier@10.1.9`, `globals@17.15.0` | Required for ESLint v10 flat config, Prettier rule conflict disabling, and browser globals | Project author |
+| 2026-12-06 | Set initial JS entry bundle budget to `150 kB` gzipped | Prevent early bundle bloat; revisit in Phase 1 and Phase 3 | Project author |
+| 2026-12-06 | Chromium-only Playwright E2E in Phase 0 | Fast baseline smoke + axe checks now; WebKit/iPhone and Firefox added in Phase 8 | Project author |
+| 2026-12-06 | Host static PWA on Vercel with GitHub Actions CI | Zero-cost static hosting with preview deploys and SPA rewrites | Project author |

@@ -64,3 +64,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: WebKit/Firefox Playwright projects (Phase 8); CI workflow and Vercel deploy (Task 5).
 - Open questions for the human: `AGENTS.md` command table does not yet list `npm run budget` (want me to add it in Task 5?).
 - Next: Phase 0, Task 5 — add GitHub Actions CI workflow, update `docs/ARCHITECTURE.md` Decision log & `AGENTS.md`, and deploy.
+
+### 2026-12-07 — Phase 0 — Task: Add CI workflow, update docs, and prepare Vercel deploy
+- Done: Confirmed `debug.log` is absent from workspace and git history; verified `npm run test:e2e` exits cleanly with code 0 outside the sandbox (`2 passed (5.8s)`). Added `.gitattributes` (`* text=auto eol=lf`), set Prettier `endOfLine: "lf"`, created `.github/workflows/ci.yml` (Ubuntu, Node from `.nvmrc`, `npm ci`, `verify`, `budget`, Chromium Playwright + `test:e2e`), created `vercel.json` with SPA rewrite, updated `docs/ARCHITECTURE.md` Decision log with exact installed versions and Phase 0 decisions, and added `npm run budget` to `AGENTS.md` command table.
+- Files: `.gitattributes`, `.prettierrc`, `.github/workflows/ci.yml`, `vercel.json`, `docs/ARCHITECTURE.md`, `AGENTS.md`, `docs/PROGRESS_LOG.md`
+- Tests: `npm run verify`, `npm run format:check`, `npm run budget`, and `npm run test:e2e` all pass.
+- Decisions: See `docs/ARCHITECTURE.md` Decision log (2026-12-06 entries).
+- Skipped or deferred: GitHub repo creation, push, Vercel import, and merging `phase-0-foundation` into `main` (awaiting human steps & confirmation).
+- Open questions for the human: follow GitHub + Vercel setup instructions to deploy and verify on phone and laptop.
+- Next: Push `main` and `phase-0-foundation`, import into Vercel, verify live preview, and merge `phase-0-foundation` into `main` on human approval.

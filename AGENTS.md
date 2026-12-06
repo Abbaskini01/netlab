@@ -32,6 +32,7 @@ If a document listed here does not exist yet, say so and continue with the other
 | Lint | `npm run lint` |
 | Build | `npm run build` |
 | E2E tests | `npm run test:e2e` |
+| Bundle size budget check | `npm run budget` |
 | Full verification (must pass before any commit) | `npm run verify` |
 
 `npm run verify` runs lint, type-check, unit tests and build. If it does not exist yet, creating it is part of Phase 0.
