@@ -118,3 +118,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: none
 - Open questions for the human: verify the Vercel preview on a real phone (including the `About NetLab` `Sheet` drag handle) before accepting Phase 1.
 - Next: Phase 1 acceptance and Phase 2 planning (`docs/DATA_MODEL.md`).
+
+### 2026-12-07 — Phase 1 Summary — Phase 1 accepted
+- Done: Completed Phase 1 (Basic v1) — design tokens (`dark`, `light`, `contrast`, L1–L7 layer colours) with `prefers-color-scheme` + pre-paint `data-theme` + versioned `localStorage` persistence, WCAG AA contrast test reading `src/ui/tokens.css`, 9 hand-written accessible primitives (`Button`, `Card`, `Badge`, `SegmentedControl`, `ProgressBar`, `Tabs`, `Sheet`, `EmptyState`, `ErrorBoundaryFallback`), responsive `AppShell` (bottom tab bar `< 768 px`, left sidebar `>= 768 px`), 5 titled routes, and Home dashboard with placeholder progress bars.
+- Files: `docs/DESIGN_SYSTEM.md`, `docs/PHASE_PLAN.md`, `docs/PROGRESS_LOG.md`, `index.html`, `src/ui/*`, `src/state/*`, `src/app/*`, `tests/e2e/*`
+- Tests: `npm run verify` (33/33 Vitest tests), `npm run format:check`, `npm run budget` (`83.77 kB <= 150 kB`), and `npm run test:e2e` (5/5 Playwright tests across `360px` & `1440px` in `dark` & `light` + `Sheet` focus trap/Escape) all passing.
+- Decisions: Phase 1 accepted; `Current phase` updated to Phase 2; `phase-1-design-system` merged into `main`.
+- Skipped or deferred: `/styleguide`, `ProgressRing`, `Tooltip`, `Skeleton`, search sheet, tablet rail (deferred per `BASIC_V1_SCOPE.md`).
+- Open questions for the human: awaiting approval of `docs/DATA_MODEL.md` and the Phase 2 task plan.
+- Next: Phase 2 — Syllabus lessons, checklist, and quiz (`docs/DATA_MODEL.md` + 4 tasks).

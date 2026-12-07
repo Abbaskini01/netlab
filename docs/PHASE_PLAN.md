@@ -1,6 +1,6 @@
 # PHASE PLAN — NetLab (Basic v1)
 
-Current phase: **Phase 1** (update this line when a phase is accepted by the human).
+Current phase: **Phase 2** (update this line when a phase is accepted by the human).
 
 Scope is defined in `docs/BASIC_V1_SCOPE.md`; it overrides anything here that conflicts. Each phase ends with a working, deployable app. The agent splits each phase into small tasks using the Superpowers workflow (brainstorm, plan, test-first build, review); the human approves the task plan first and accepts each task and phase. Estimates are rough (part-time, AI-assisted). `docs/DEFINITION_OF_DONE.md` applies to every task.
 
