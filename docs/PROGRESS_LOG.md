@@ -82,3 +82,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: none
 - Open questions for the human: awaiting `DESIGN_SYSTEM.md` before planning Phase 1.
 - Next: Phase 1 — Design system and responsive shell (after receiving `DESIGN_SYSTEM.md`).
+
+### 2026-12-07 — Phase 1 — Task: Tokens, theme persistence, and contrast check
+- Done: Updated `docs/DESIGN_SYSTEM.md` (approved for Task 1) with `>= 3:1` `--border` values (`#586A80` dark, `#7B8A9B` light), `--border-subtle` for decorative dividers (`#2A3646` dark, `#C9D2DC` light), and the full `contrast` theme token table. Implemented `src/ui/tokens.css` (all 3 themes, L1–L7 layer colours, spacing/radius/type/motion tokens, `@theme inline`, `prefers-reduced-motion`), `src/state/persistence.ts` (versioned `localStorage` persistence with schema validation), `src/state/settingsStore.ts` (Zustand vanilla store + `prefers-color-scheme` fallback), and `index.html` (`viewport-fit=cover` + pre-paint `data-theme` inline script).
+- Files: `docs/DESIGN_SYSTEM.md`, `src/ui/tokens.css`, `src/ui/tokens.test.ts`, `src/index.css`, `src/state/persistence.ts`, `src/state/persistence.test.ts`, `src/state/settingsStore.ts`, `src/state/settingsStore.test.ts`, `src/vite-env.d.ts`, `vitest.config.ts`, `index.html`
+- Tests: `src/ui/tokens.test.ts` (6 contrast tests reading `src/ui/tokens.css` directly via `__TOKENS_CSS__`), `src/state/persistence.test.ts` (4 tests), `src/state/settingsStore.test.ts` (3 tests); `npm run verify` (19/19 tests), `npm run format:check`, and `npm run budget` (`79.13 kB <= 150 kB`) all pass.
+- Decisions: Hand-written accessible primitives with zero new dependencies; `--border` adjusted to `>= 3:1` on both `--bg` and `--surface` with `--border-subtle` reserved for decorative dividers.
+- Skipped or deferred: UI primitives (Tasks 2–3), App shell & routes (Task 4), `/styleguide` & multi-theme Playwright checks (Task 5).
+- Open questions for the human: none
+- Next: Phase 1, Task 2 — core UI primitives (`Button`, `Card`, `Badge`, `Toggle`/`SegmentedControl`, `ProgressRing`, `ProgressBar`).

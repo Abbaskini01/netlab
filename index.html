@@ -2,8 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>NetLab — Interactive Computer Networks Lab</title>
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var raw = window.localStorage.getItem('netlab:settings');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              parsed.schemaVersion === 1 &&
+              (parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'contrast')
+            ) {
+              theme = parsed.theme;
+            }
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+          ) {
+            theme = 'light';
+          }
+        } catch (e) {
+          theme = 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

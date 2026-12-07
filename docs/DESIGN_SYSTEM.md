@@ -17,22 +17,23 @@ Defined once as CSS variables in `src/ui/tokens.css`, exposed to Tailwind v4 thr
 
 ### 2.1 Colour (semantic names; values are proposals)
 
-| Token | Dark | Light | Use |
-| --- | --- | --- | --- |
-| `--bg` | #0B0F14 | #FFFFFF | page background |
-| `--surface` | #121923 | #F5F7FA | cards, panels |
-| `--surface-raised` | #1A2431 | #FFFFFF | sheets, popovers |
-| `--border` | #2A3646 | #C9D2DC | dividers, outlines |
-| `--text` | #E6EDF3 | #0F1720 | body text |
-| `--text-muted` | #9AA7B4 | #4B5968 | secondary text |
-| `--accent` | #4C9AFF | #0B5FD1 | primary actions, focus, links |
-| `--accent-contrast` | #06121F | #FFFFFF | text on accent |
-| `--success` | #3DD68C | #17794A | passed, correct, delivered |
-| `--warning` | #F5B942 | #8A5A00 | caution, retransmit, timeout |
-| `--danger` | #FF6B6B | #B3261E | loss, error, corrupted |
-| `--focus-ring` | #4C9AFF | #0B5FD1 | 2 px outline plus 2 px offset |
+| Token | Dark | Light | High-contrast | Use |
+| --- | --- | --- | --- | --- |
+| `--bg` | #0B0F14 | #FFFFFF | #000000 | page background |
+| `--surface` | #121923 | #F5F7FA | #000000 | cards, panels |
+| `--surface-raised` | #1A2431 | #FFFFFF | #0A0A0A | sheets, popovers |
+| `--border` | #586A80 | #7B8A9B | #FFFFFF | interactive boundaries, card outlines |
+| `--border-subtle` | #2A3646 | #C9D2DC | #B3B3B3 | decorative dividers only |
+| `--text` | #E6EDF3 | #0F1720 | #FFFFFF | body text |
+| `--text-muted` | #9AA7B4 | #4B5968 | #E0E0E0 | secondary text |
+| `--accent` | #4C9AFF | #0B5FD1 | #66B2FF | primary actions, focus, links |
+| `--accent-contrast` | #06121F | #FFFFFF | #000000 | text on accent |
+| `--success` | #3DD68C | #17794A | #3DD68C | passed, correct, delivered |
+| `--warning` | #F5B942 | #8A5A00 | #F5B942 | caution, retransmit, timeout |
+| `--danger` | #FF6B6B | #B3261E | #FF6B6B | loss, error, corrupted |
+| `--focus-ring` | #4C9AFF | #0B5FD1 | #66B2FF | 2 px outline plus 2 px offset |
 
-High-contrast theme: pure black background, white text, 2 px borders, accent #66B2FF, no translucent surfaces.
+High-contrast theme: pure black background, white text, 2 px borders, accent #66B2FF, no translucent surfaces, and reuses the dark-theme layer colours L1–L7 (all >= 6.75:1 on `#000000`).
 
 ### 2.2 Layer colours (used for headers, packets, lanes everywhere)
 
