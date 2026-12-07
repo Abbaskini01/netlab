@@ -1,14 +1,16 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { progressStore } from '../state/progressStore.ts';
 import { App } from './App.tsx';
 
 describe('App', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    progressStore.getState().resetProgress();
     window.history.pushState({}, '', '/');
   });
 
-  it('renders header, nav, main landmarks and a single h1 on Home with placeholder data labels', () => {
+  it('renders header, nav, main landmarks and a single h1 on Home with live 0% module progress', () => {
     render(<App />);
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
@@ -19,8 +21,28 @@ describe('App', () => {
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent(/dashboard/i);
 
-    expect(screen.getAllByText(/placeholder data/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByRole('progressbar')).toHaveLength(5);
+    expect(screen.queryByText(/placeholder/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/0 of 50 topics completed/i)).toBeInTheDocument();
+
+    const progressBars = screen.getAllByRole('progressbar');
+    expect(progressBars).toHaveLength(5);
+    for (const bar of progressBars) {
+      expect(bar).toHaveAttribute('aria-valuenow', '0');
+    }
+  });
+
+  it('updates Module 1 progress on Home when a topic is marked complete', () => {
+    render(<App />);
+
+    act(() => {
+      progressStore.getState().markTopicComplete('m1-data-communications');
+    });
+
+    expect(screen.getByText(/1 of 50 topics completed/i)).toBeInTheDocument();
+    const mod1Bar = screen.getByRole('progressbar', {
+      name: /introduction and network models progress/i,
+    });
+    expect(mod1Bar).toHaveAttribute('aria-valuenow', '10');
   });
 
   it('marks the active route with aria-current="page" and navigates across all 5 routes', () => {

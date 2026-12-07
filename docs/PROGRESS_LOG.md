@@ -154,3 +154,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: Live `HomePage` progress bars and multi-theme Playwright E2E checks (Task 4).
 - Open questions for the human: none
 - Next: Phase 2, Task 4 — Live `HomePage` progress and multi-theme Playwright E2E verification.
+
+### 2026-12-07 — Phase 2 — Task: Live HomePage progress and multi-theme Playwright E2E
+- Done: Replaced placeholder data on `src/app/HomePage.tsx` with live syllabus module cards consuming `SYLLABUS_MODULES`, `SYLLABUS_TOPICS`, `getTopicsByModule`, and `useProgressStore((s) => s.completedTopicIds)`, showing overall completion count (`X of 50 topics completed`), per-module completion counts, live `ProgressBar`s, and `min-h-[44px]` `"Open syllabus"` links to `/learn`. Added unit tests in `src/app/App.test.tsx` verifying 0% initial state and live updates on `markTopicComplete`. Created `tests/e2e/syllabus.spec.ts` covering `/learn`, `/learn/mod-1/m1-protocol-layering` (`SIM-01` -> `/labs`), `/learn/mod-1/m1-data-communications` (placeholder sim note + completion toggle), `/practice` (quiz answer), `/` (`Dashboard` live progress), reload persistence, no horizontal scroll, and zero serious/critical axe violations at `360x800` and `1440x900` in both `Dark` and `Light` themes.
+- Files: `src/app/HomePage.tsx`, `src/app/App.test.tsx`, `tests/e2e/syllabus.spec.ts`, `docs/PROGRESS_LOG.md`
+- Tests: 67/67 Vitest tests across 21 files; `npm run verify`, `npm run format:check`, and `npm run budget` (`118.97 kB <= 150 kB`) all pass. `npm run test:e2e` printed `ok 1`..`ok 9` (including all 4 `syllabus.spec.ts` cases) before Playwright's `webServer` teardown hung inside the Windows sandbox.
+- Decisions: Kept `HomePage` at 5 module `ProgressBar`s plus text summary (`X of 50 topics completed`) so `Dashboard` stays scannable and matches the 5-progressbar contract.
+- Skipped or deferred: Controller to run `npm run test:e2e` outside the Windows sandbox to confirm clean process exit.
+- Open questions for the human: none
+- Next: Phase 3 — Core Simulation Engine and first batch of simulations.
