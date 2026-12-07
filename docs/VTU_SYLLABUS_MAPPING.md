@@ -1,5 +1,7 @@
 # VTU SYLLABUS MAPPING — NetLab
 
+> **Scope override:** `docs/BASIC_V1_SCOPE.md` overrides this document (especially the release column) wherever they conflict.
+
 Every topic below must appear exactly once in the in-app syllabus checklist (F07). "Light" means a small interactive widget on the shared engine rather than a full simulation. Release: MVP, v1.1, v1.2 (see `docs/PHASE_PLAN.md`). Until a topic's interactive element ships, its lesson exists as text + static diagram + quiz so the checklist is complete from day one.
 
 Verify against your college's current VTU scheme and academic year; module breakdowns can change between schemes.

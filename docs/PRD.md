@@ -1,5 +1,7 @@
 # PRD — NetLab Product Requirements
 
+> **Scope override:** `docs/BASIC_V1_SCOPE.md` overrides this document wherever they conflict.
+
 Status: v1.0 (planning baseline). Owner: the project author. Changes require human approval.
 
 ## 1. Vision

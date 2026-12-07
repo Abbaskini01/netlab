@@ -158,3 +158,4 @@ Add newest entries at the bottom. Format: date — decision — reason — who a
 | 2026-12-06 | Set initial JS entry bundle budget to `150 kB` gzipped | Prevent early bundle bloat; revisit in Phase 1 and Phase 3 | Project author |
 | 2026-12-06 | Chromium-only Playwright E2E in Phase 0 | Fast baseline smoke + axe checks now; WebKit/iPhone and Firefox added in Phase 8 | Project author |
 | 2026-12-06 | Host static PWA on Vercel with GitHub Actions CI | Zero-cost static hosting with preview deploys and SPA rewrites | Project author |
+| 2026-12-07 | Scope reduced to Basic v1 (`docs/BASIC_V1_SCOPE.md`) | Deliver 50-topic syllabus + 8 core simulations cleanly for faculty review before v2 expansion | Project author |

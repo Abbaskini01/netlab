@@ -91,3 +91,21 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: UI primitives (Tasks 2–3), App shell & routes (Task 4), `/styleguide` & multi-theme Playwright checks (Task 5).
 - Open questions for the human: none
 - Next: Phase 1, Task 2 — core UI primitives (`Button`, `Card`, `Badge`, `Toggle`/`SegmentedControl`, `ProgressRing`, `ProgressBar`).
+
+### 2026-12-07 — Planning — Task: Adopt Basic v1 scope and update doc pointers
+- Done: Read `docs/BASIC_V1_SCOPE.md` and replaced `docs/PHASE_PLAN.md`; added `docs/BASIC_V1_SCOPE.md` as item 1 in `AGENTS.md` read order, logged the Basic v1 scope decision in `docs/ARCHITECTURE.md`, and added one-line override pointers at the top of `docs/PRD.md` and `docs/VTU_SYLLABUS_MAPPING.md`.
+- Files: `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/PRD.md`, `docs/VTU_SYLLABUS_MAPPING.md`, `docs/PROGRESS_LOG.md`
+- Tests: not applicable (docs-only update; no code changed)
+- Decisions: Basic v1 scope active (`docs/BASIC_V1_SCOPE.md`); Phase 1 remaining work consolidated into 2 tasks (Task 2 primitives, Task 3 shell and pages).
+- Skipped or deferred: `/styleguide`, `ProgressRing`, `Tooltip`, `Skeleton`, search sheet, and tablet rail dropped from Phase 1 per Basic v1 `PHASE_PLAN.md`.
+- Open questions for the human: awaiting approval of the 2-task Phase 1 plan to start Task 2.
+- Next: Phase 1, Task 2 — Primitives (`Button`, `Card`, `Badge`, `SegmentedControl`, `ProgressBar`, `Tabs`, `Sheet`, `EmptyState`, `ErrorBoundaryFallback`).
+
+### 2026-12-07 — Phase 1 — Task: Build Phase 1 UI primitives
+- Done: Implemented 9 hand-written, token-only accessible primitives in `src/ui/` (`Button`, `Card`, `Badge`, `SegmentedControl`, `ProgressBar`, `Tabs`, `Sheet`, `EmptyState`, `ErrorBoundaryFallback`) with zero new dependencies. Added `afterEach(cleanup)` in `src/tests/setup.ts` and a temporary inspector preview trigger in `src/app/App.tsx` for Playwright `Sheet` verification.
+- Files: `src/ui/{Button,Card,Badge,SegmentedControl,ProgressBar,Tabs,Sheet,EmptyState,ErrorBoundaryFallback}.{tsx,test.tsx}`, `src/tests/setup.ts`, `src/app/App.tsx`, `tests/e2e/sheet.spec.ts`
+- Tests: 12 new component tests (31/31 total Vitest tests pass), `tests/e2e/sheet.spec.ts` (focus trap, Escape, focus restoration to trigger) + `tests/e2e/smoke.spec.ts` (3/3 Playwright tests pass), `npm run verify`, `npm run format:check`, and `npm run budget` (`80.61 kB <= 150 kB`) all pass.
+- Decisions: Breakpoint for Task 3 shell confirmed by human — bottom tab bar below `768 px`, left sidebar from `768 px` up (no separate tablet layout).
+- Skipped or deferred: App shell and 5 routes (Task 3).
+- Open questions for the human: check `Sheet` drag handle on a real phone once Task 3 is deployed.
+- Next: Phase 1, Task 3 — Responsive AppShell, 5 titled routes, Home dashboard with placeholder progress bars, and multi-theme Playwright checks at 360 px and 1440 px.

@@ -10,14 +10,15 @@ Core idea: ONE reusable, deterministic, event-sourced simulation engine; every s
 
 ## Read order (always, at the start of a session)
 
-1. `docs/PRD.md` — what we are building and what is out of scope
-2. `docs/ARCHITECTURE.md` — structure, boundaries, decisions
-3. `docs/AGENT_RULES_AND_GUARDRAILS.md` — hard rules (read twice)
-4. `docs/CODING_STANDARDS.md` — how code is written
-5. `docs/PHASE_PLAN.md` — current phase and what is next
-6. `docs/DEFINITION_OF_DONE.md` — when a task counts as finished
-7. `docs/PROGRESS_LOG.md` — what has been done; read the last 5 entries
-8. Task-specific docs, when they exist: `docs/SIMULATION_ENGINE_SPEC.md`, `docs/PROTOCOL_MODULE_CONTRACT.md`, `docs/DATA_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/TEST_STRATEGY.md`, `docs/TEST_VECTORS.md`, `docs/sims/SIM-XX_*.md`, `docs/VTU_SYLLABUS_MAPPING.md`
+1. `docs/BASIC_V1_SCOPE.md` — active scope for Basic v1 (**overrides other docs where they conflict**)
+2. `docs/PRD.md` — what we are building and what is out of scope
+3. `docs/ARCHITECTURE.md` — structure, boundaries, decisions
+4. `docs/AGENT_RULES_AND_GUARDRAILS.md` — hard rules (read twice)
+5. `docs/CODING_STANDARDS.md` — how code is written
+6. `docs/PHASE_PLAN.md` — current phase and what is next
+7. `docs/DEFINITION_OF_DONE.md` — when a task counts as finished
+8. `docs/PROGRESS_LOG.md` — what has been done; read the last 5 entries
+9. Task-specific docs, when they exist: `docs/SIMULATION_ENGINE_SPEC.md`, `docs/PROTOCOL_MODULE_CONTRACT.md`, `docs/DATA_MODEL.md`, `docs/DESIGN_SYSTEM.md`, `docs/TEST_STRATEGY.md`, `docs/TEST_VECTORS.md`, `docs/sims/SIM-XX_*.md`, `docs/VTU_SYLLABUS_MAPPING.md`
 
 If a document listed here does not exist yet, say so and continue with the others. Never invent its contents.
 
