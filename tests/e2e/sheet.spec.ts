@@ -1,16 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-test('Sheet traps focus, closes on Escape, and returns focus to trigger', async ({ page }) => {
+test('About Sheet traps focus, closes on Escape, and returns focus to trigger', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
 
-  const trigger = page.getByRole('button', { name: 'Open inspector preview' });
+  const trigger = page.getByRole('button', { name: 'About NetLab' });
   await trigger.click();
 
-  const dialog = page.getByRole('dialog', { name: 'Packet Inspector Preview' });
+  const dialog = page.getByRole('dialog', { name: 'About NetLab' });
   await expect(dialog).toBeVisible();
 
-  // Focus starts inside the dialog; tabbing should cycle within the dialog, never reaching outside
   await page.keyboard.press('Tab');
   const activeInside1 = await page.evaluate(() => {
     const dlg = document.querySelector('dialog');
@@ -25,7 +26,6 @@ test('Sheet traps focus, closes on Escape, and returns focus to trigger', async 
   });
   expect(activeInside2).toBe(true);
 
-  // Escape closes the dialog and returns focus to the trigger button
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();

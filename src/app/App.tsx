@@ -1,47 +1,61 @@
-import { useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router';
-import { Button } from '../ui/Button.tsx';
-import { Sheet } from '../ui/Sheet.tsx';
-
-function PlaceholderHome() {
-  const [sheetOpen, setSheetOpen] = useState(false);
-
-  return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-12">
-      <p className="text-sm font-medium uppercase tracking-wide text-text-muted">
-        NetLab — Phase 1 Primitives Preview
-      </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-text">
-        Don&apos;t memorize the network. Run it.
-      </h1>
-      <p className="mt-4 text-base text-text-muted">
-        Interactive Computer Networks laboratory for the VTU syllabus.
-      </p>
-      <div className="mt-6">
-        <Button variant="primary" onClick={() => setSheetOpen(true)}>
-          Open inspector preview
-        </Button>
-      </div>
-      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Packet Inspector Preview">
-        <p className="text-sm text-text-muted">
-          Header fields and computed values will appear here in Phase 3.
-        </p>
-        <div className="mt-4">
-          <Button variant="secondary" onClick={() => setSheetOpen(false)}>
-            Acknowledge
-          </Button>
-        </div>
-      </Sheet>
-    </main>
-  );
-}
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { AppShell } from './AppShell.tsx';
+import { HomePage } from './HomePage.tsx';
+import { SectionStubPage } from './SectionStubPage.tsx';
 
 export function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="*" element={<PlaceholderHome />} />
-      </Routes>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/learn"
+            element={
+              <SectionStubPage
+                title="Learn"
+                subtitle="Five-module VTU Computer Networks syllabus."
+                emptyTitle="Syllabus lessons arrive in Phase 2"
+                emptyDescription="All 50 topics and their notes, diagrams, and checks will appear here."
+              />
+            }
+          />
+          <Route
+            path="/labs"
+            element={
+              <SectionStubPage
+                title="Labs"
+                subtitle="Deterministic, interactive protocol simulations."
+                emptyTitle="Simulations arrive in Phases 3 and 4"
+                emptyDescription="Eight core simulations (TCP, DNS, CRC, ARQ, Subnetting, DVR, LSR, Encapsulation) will run here."
+              />
+            }
+          />
+          <Route
+            path="/real-world"
+            element={
+              <SectionStubPage
+                title="Real World"
+                subtitle="How syllabus protocols appear in production systems."
+                emptyTitle="Engineering notes arrive with each simulation"
+                emptyDescription="Short practical notes connecting each protocol to real-world systems will appear here."
+              />
+            }
+          />
+          <Route
+            path="/practice"
+            element={
+              <SectionStubPage
+                title="Practice"
+                subtitle="Multiple-choice and numeric questions with instant explanations."
+                emptyTitle="Practice quizzes arrive in Phase 2"
+                emptyDescription="Per-topic quizzes and numeric checks will be available here."
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
     </BrowserRouter>
   );
 }

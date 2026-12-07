@@ -1,18 +1,58 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App.tsx';
 
 describe('App', () => {
-  it('renders the placeholder landing heading inside main', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('renders header, nav, main landmarks and a single h1 on Home with placeholder data labels', () => {
     render(<App />);
 
-    const main = screen.getByRole('main');
-    expect(main).toBeInTheDocument();
+    expect(screen.getByRole('banner')).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
 
-    const heading = screen.getByRole('heading', {
-      level: 1,
-      name: /don't memorize the network\. run it\./i,
-    });
-    expect(heading).toBeInTheDocument();
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(/dashboard/i);
+
+    expect(screen.getAllByText(/placeholder data/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByRole('progressbar')).toHaveLength(5);
+  });
+
+  it('marks the active route with aria-current="page" and navigates across all 5 routes', () => {
+    render(<App />);
+
+    const routes = [
+      { label: 'Learn', heading: /learn/i },
+      { label: 'Labs', heading: /labs/i },
+      { label: 'Real World', heading: /real world/i },
+      { label: 'Practice', heading: /practice/i },
+      { label: 'Home', heading: /dashboard/i },
+    ];
+
+    for (const route of routes) {
+      const link = screen.getAllByRole('link', { name: route.label })[0];
+      expect(link).toBeDefined();
+      if (link) {
+        fireEvent.click(link);
+        expect(link).toHaveAttribute('aria-current', 'page');
+      }
+      const h1 = screen.getByRole('heading', { level: 1 });
+      expect(h1).toHaveTextContent(route.heading);
+    }
+  });
+
+  it('switches themes via the header SegmentedControl', () => {
+    render(<App />);
+
+    const lightRadio = screen.getByRole('radio', { name: 'Light' });
+    fireEvent.click(lightRadio);
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(lightRadio).toHaveAttribute('aria-checked', 'true');
   });
 });

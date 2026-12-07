@@ -109,3 +109,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: App shell and 5 routes (Task 3).
 - Open questions for the human: check `Sheet` drag handle on a real phone once Task 3 is deployed.
 - Next: Phase 1, Task 3 — Responsive AppShell, 5 titled routes, Home dashboard with placeholder progress bars, and multi-theme Playwright checks at 360 px and 1440 px.
+
+### 2026-12-07 — Phase 1 — Task: Responsive AppShell, 5 routes, Home dashboard, and multi-theme E2E
+- Done: Removed temporary inspector-preview trigger from `App.tsx`. Implemented `AppShell.tsx` (single `<nav aria-label="Primary">` acting as fixed bottom tab bar with `safe-area-inset-bottom` below `768 px` and left sidebar from `768 px` up, `<header>` with `About NetLab` `Sheet` trigger and `SegmentedControl` theme switch, `<main>`), `HomePage.tsx` (5 placeholder module cards + `ProgressBar`s visibly labelled `Placeholder data`), `SectionStubPage.tsx`, `NavIcons.tsx`, and 5 routes (`/`, `/learn`, `/labs`, `/real-world`, `/practice`). Fixed `Sheet.tsx` to call `showModal()` without a static `open` attribute so Chromium's native modal focus trap works.
+- Files: `src/app/{App,AppShell,HomePage,SectionStubPage,NavIcons}.tsx`, `src/app/App.test.tsx`, `src/ui/Sheet.tsx`, `tests/e2e/{smoke,sheet}.spec.ts`
+- Tests: `npm run verify` (33/33 Vitest tests across 14 files, lint, typecheck, build), `npm run format:check`, `npm run budget` (`83.77 kB <= 150 kB`), and `npm run test:e2e` (5/5 Playwright tests: `360px` & `1440px` in `dark` & `light` across all 5 routes with zero horizontal scroll & zero serious/critical axe violations, plus `About NetLab` `Sheet` focus trap/Escape/focus-return) all pass.
+- Decisions: Single `<nav aria-label="Primary">` responsive between bottom tab bar (`< 768 px`) and left sidebar (`>= 768 px`).
+- Skipped or deferred: none
+- Open questions for the human: verify the Vercel preview on a real phone (including the `About NetLab` `Sheet` drag handle) before accepting Phase 1.
+- Next: Phase 1 acceptance and Phase 2 planning (`docs/DATA_MODEL.md`).

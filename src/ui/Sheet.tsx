@@ -44,11 +44,17 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       if (!previousFocusRef.current && document.activeElement instanceof HTMLElement) {
         previousFocusRef.current = document.activeElement;
       }
-      if (typeof dialog.showModal === 'function' && !dialog.open) {
-        dialog.showModal();
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+      } else {
+        dialog.setAttribute('open', '');
       }
     } else if (typeof dialog.close === 'function' && dialog.open) {
       dialog.close();
+    } else {
+      dialog.removeAttribute('open');
     }
   }, [open]);
 
@@ -106,7 +112,6 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   return (
     <dialog
       ref={dialogRef}
-      open
       aria-modal="true"
       aria-labelledby={titleId}
       onCancel={(e) => {
