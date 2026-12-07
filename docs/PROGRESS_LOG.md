@@ -127,3 +127,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: `/styleguide`, `ProgressRing`, `Tooltip`, `Skeleton`, search sheet, tablet rail (deferred per `BASIC_V1_SCOPE.md`).
 - Open questions for the human: awaiting approval of `docs/DATA_MODEL.md` and the Phase 2 task plan.
 - Next: Phase 2 — Syllabus lessons, checklist, and quiz (`docs/DATA_MODEL.md` + 4 tasks).
+
+### 2026-12-07 — Phase 2 — Task: Schema, progress persistence & store, and quiz grader
+- Done: Added typed syllabus/lesson/quiz schema and hand-written runtime guards & cross-entity validator (`src/content/schema.ts`), extended `PersistenceAdapter` and `localStoragePersistence` with versioned `netlab:progress` validation (`src/state/persistence.ts`), implemented `progressStore` (`toggleTopicComplete`, idempotent `markTopicComplete`, `recordQuizScore` with never-auto-uncomplete rule, `resetProgress`) in `src/state/progressStore.ts`, and implemented `gradeQuestion` for MCQ and numeric tolerance grading (`src/features/quiz/gradeQuiz.ts`).
+- Files: `src/content/schema.ts`, `src/content/schema.test.ts`, `src/state/persistence.ts`, `src/state/persistence.test.ts`, `src/state/progressStore.ts`, `src/state/progressStore.test.ts`, `src/features/quiz/gradeQuiz.ts`, `src/features/quiz/gradeQuiz.test.ts`, `docs/PROGRESS_LOG.md`
+- Tests: 21 new unit tests (54/54 total Vitest tests across 17 files); `npm run verify`, `npm run format:check`, and `npm run budget` (`84.04 kB <= 150 kB`) all pass.
+- Decisions: Hand-written type guards with zero new dependencies; numeric grading applies a `1e-12` scaled IEEE-754 epsilon when `tolerance > 0` so inclusive boundary inputs like `0.76` against `0.75 ± 0.01` pass reliably.
+- Skipped or deferred: Syllabus content modules (Task 2), Learn & Practice UI (Task 3), HomePage live progress & E2E (Task 4).
+- Open questions for the human: none
+- Next: Phase 2, Task 2 — Author 50-topic syllabus content (`module1.ts`…`module5.ts`, `syllabus.ts`, `docs/CONTENT_REVIEW.md`).
