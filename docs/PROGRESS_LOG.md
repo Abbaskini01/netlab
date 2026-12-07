@@ -136,3 +136,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: Syllabus content modules (Task 2), Learn & Practice UI (Task 3), HomePage live progress & E2E (Task 4).
 - Open questions for the human: none
 - Next: Phase 2, Task 2 — Author 50-topic syllabus content (`module1.ts`…`module5.ts`, `syllabus.ts`, `docs/CONTENT_REVIEW.md`).
+
+### 2026-12-07 — Phase 2 — Task: Author 50-topic syllabus content and content review log
+- Done: Authored original concise lesson notes, tables/diagrams, and 2–4 MCQ/numeric quiz questions for all 50 VTU syllabus topics across `src/content/module1.ts`–`module5.ts` (10+12+13+8+7), aggregated them with lookup helpers in `src/content/syllabus.ts`, linked only the 8 Basic v1 `simulationId`s (`sim-01`, `sim-05`, `sim-07`, `sim-10`, `sim-13`, `sim-14`, `sim-18`, `sim-21`) with `realWorldNote`s, and logged all numeric/protocol claims in `docs/CONTENT_REVIEW.md`.
+- Files: `src/content/module1.ts`, `src/content/module2.ts`, `src/content/module3.ts`, `src/content/module4.ts`, `src/content/module5.ts`, `src/content/syllabus.ts`, `src/content/syllabus.test.ts`, `docs/CONTENT_REVIEW.md`, `docs/PROGRESS_LOG.md`
+- Tests: 5 new syllabus parity/validation/lookup tests in `src/content/syllabus.test.ts` (59/59 total Vitest tests across 18 files); `npm run verify`, `npm run format:check`, and `npm run budget` (`84.04 kB <= 150 kB`) all pass.
+- Decisions: Mapped `Connectionless and connection-oriented communication` (Module 2) and `TCP segments`/`flow`/`error`/`congestion` (Module 4, mapped to out-of-scope SIM-19/SIM-20) to `simulationStatus: 'later'` so only the 8 Basic v1 simulations are `'included'`; flagged RIP's 30-second periodic update timer as `verify` in `docs/CONTENT_REVIEW.md`.
+- Skipped or deferred: Learn & Practice UI (Task 3), HomePage live progress & E2E (Task 4).
+- Open questions for the human: Review `docs/CONTENT_REVIEW.md` (especially `m3-rip` 30-second timer marked `verify`).
+- Next: Phase 2, Task 3 — Learn checklist & lesson reader (`/learn`, `/learn/:module/:topic`) and Practice quiz UI (`/practice`).
