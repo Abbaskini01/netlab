@@ -145,3 +145,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: Learn & Practice UI (Task 3), HomePage live progress & E2E (Task 4).
 - Open questions for the human: Review `docs/CONTENT_REVIEW.md` (especially `m3-rip` 30-second timer marked `verify`).
 - Next: Phase 2, Task 3 — Learn checklist & lesson reader (`/learn`, `/learn/:module/:topic`) and Practice quiz UI (`/practice`).
+
+### 2026-12-07 — Phase 2 — Task: Learn checklist, lesson reader, inline quiz UI, and Practice page
+- Done: Implemented inline `TopicQuiz` (`src/features/quiz/TopicQuiz.tsx`) with accessible MCQ radio choices and labeled numeric inputs (`inputMode="decimal"`, optional `unit`, `"Check answer"`), instant `gradeQuestion` feedback with explanations, penalty-free retries, and `recordQuizScore` updates; implemented `LearnPage` (`/learn`) with overall and per-module `ProgressBar`s, 5 modules, all 50 topic links, `min-h-[44px]` completion checkboxes, and `SIM-XX` / `"Coming later"` badges; implemented `TopicLessonPage` (`/learn/:module/:topic`) with `EmptyState` fallback, `/labs` simulation link badge or `"Interactive simulation coming in a later update."` notice, notes, accessible table/diagram visuals, `realWorldNote`, `aria-pressed` completion toggle, and inline `TopicQuiz`; implemented `PracticePage` (`/practice`) with accessible module and topic `<select>`s; wired all routes in `src/app/App.tsx`.
+- Files: `src/features/quiz/TopicQuiz.tsx`, `src/features/quiz/TopicQuiz.test.tsx`, `src/features/learn/LearnPage.tsx`, `src/features/learn/TopicLessonPage.tsx`, `src/features/learn/LearnPages.test.tsx`, `src/features/practice/PracticePage.tsx`, `src/features/practice/PracticePage.test.tsx`, `src/app/App.tsx`, `src/app/App.test.tsx`, `docs/PROGRESS_LOG.md`
+- Tests: 7 new component/integration tests (66/66 total Vitest tests across 21 files); `npm run verify`, `npm run format:check`, and `npm run budget` (`119.08 kB <= 150 kB`) all pass.
+- Decisions: Kept `HomePage` placeholder progress bars intact for Task 4; keyed `<TopicQuiz key={topic.id} />` on topic ID so quiz state resets cleanly when switching topics.
+- Skipped or deferred: Live `HomePage` progress bars and multi-theme Playwright E2E checks (Task 4).
+- Open questions for the human: none
+- Next: Phase 2, Task 4 — Live `HomePage` progress and multi-theme Playwright E2E verification.

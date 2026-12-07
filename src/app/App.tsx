@@ -1,4 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { LearnPage } from '../features/learn/LearnPage.tsx';
+import { TopicLessonPage } from '../features/learn/TopicLessonPage.tsx';
+import { PracticePage } from '../features/practice/PracticePage.tsx';
 import { AppShell } from './AppShell.tsx';
 import { HomePage } from './HomePage.tsx';
 import { SectionStubPage } from './SectionStubPage.tsx';
@@ -9,17 +12,8 @@ export function App() {
       <AppShell>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/learn"
-            element={
-              <SectionStubPage
-                title="Learn"
-                subtitle="Five-module VTU Computer Networks syllabus."
-                emptyTitle="Syllabus lessons arrive in Phase 2"
-                emptyDescription="All 50 topics and their notes, diagrams, and checks will appear here."
-              />
-            }
-          />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/learn/:module/:topic" element={<TopicLessonPage />} />
           <Route
             path="/labs"
             element={
@@ -42,17 +36,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="/practice"
-            element={
-              <SectionStubPage
-                title="Practice"
-                subtitle="Multiple-choice and numeric questions with instant explanations."
-                emptyTitle="Practice quizzes arrive in Phase 2"
-                emptyDescription="Per-topic quizzes and numeric checks will be available here."
-              />
-            }
-          />
+          <Route path="/practice" element={<PracticePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>

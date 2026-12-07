@@ -55,4 +55,16 @@ describe('App', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(lightRadio).toHaveAttribute('aria-checked', 'true');
   });
+
+  it('navigates from /learn to a topic lesson page at /learn/:module/:topic', () => {
+    window.history.pushState({}, '', '/learn');
+    render(<App />);
+
+    const topicLink = screen.getByRole('link', { name: 'Data communications' });
+    fireEvent.click(topicLink);
+
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveTextContent('Data communications');
+    expect(screen.getByRole('link', { name: /back to learn/i })).toHaveAttribute('href', '/learn');
+  });
 });
