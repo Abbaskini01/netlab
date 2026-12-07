@@ -163,3 +163,12 @@ Append a new entry at the bottom after every task. Never edit or delete old entr
 - Skipped or deferred: Controller to run `npm run test:e2e` outside the Windows sandbox to confirm clean process exit.
 - Open questions for the human: none
 - Next: Phase 3 — Core Simulation Engine and first batch of simulations.
+
+### 2026-12-07 — Phase 2 Summary — Phase 2 accepted
+- Done: Completed Phase 2 (Basic v1 Syllabus, Checklist, and Quiz) — `docs/DATA_MODEL.md`, hand-written schema & validation (`src/content/schema.ts`), `PersistedProgress` (`src/state/persistence.ts`, `src/state/progressStore.ts`), pure quiz grader (`src/features/quiz/gradeQuiz.ts`), all 50 VTU syllabus topics across 5 modules (`src/content/module1.ts`..`module5.ts`, `syllabus.ts`, `docs/CONTENT_REVIEW.md`), `/learn` checklist, `/learn/:module/:topic` lesson reader with Basic v1 sim badges / later notes, `/practice` quiz launcher, and live `HomePage` progress.
+- Files: `docs/DATA_MODEL.md`, `docs/CONTENT_REVIEW.md`, `docs/PHASE_PLAN.md`, `docs/PROGRESS_LOG.md`, `docs/superpowers/{specs,plans}/*`, `src/content/*`, `src/state/*`, `src/features/{learn,quiz,practice}/*`, `src/app/{App,HomePage}.tsx`, `tests/e2e/syllabus.spec.ts`
+- Tests: `npm run verify` (67/67 Vitest tests), `npm run format:check`, `npm run budget` (`118.97 kB <= 150 kB`), and `npm run test:e2e` (9/9 Playwright tests across `360px` & `1440px` in `dark` & `light`) all passing.
+- Decisions: Phase 2 accepted; `Current phase` updated to Phase 3; `phase-2-syllabus` merged into `main`.
+- Skipped or deferred: `docs/CONTENT_REVIEW.md` human textbook/faculty review (deferred to user review).
+- Open questions for the human: awaiting approval of Phase 3 STEP 1 docs (`SIMULATION_ENGINE_SPEC.md`, `PROTOCOL_MODULE_CONTRACT.md`, `TEST_STRATEGY.md`, `TEST_VECTORS.md`).
+- Next: Phase 3, STEP 1 — Draft simulation engine, protocol contract, test strategy, and test vectors docs.
